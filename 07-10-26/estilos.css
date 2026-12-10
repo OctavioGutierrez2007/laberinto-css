@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    background-color: white;
+}
+
+/* Contenedor con la imagen del laberinto (mide lo mismo que la imagen) */
+#contenedor {
+    position: relative;
+    width: 637px;
+    height: 645px;
+    margin: 0 auto;
+    background-image: url("laberinto.png");
+    background-repeat: no-repeat;
+}
+
+/* Objeto animado: inicia como cuadrado justo arriba de la entrada */
+#objeto {
+    position: absolute;
+    left: 251px;
+    top: 15px;
+    width: 60px;
+    height: 60px;
+    background-color: #1ec8e0;
+    border-radius: 0;
+    animation-name: recorrido;
+    animation-duration: 30s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes recorrido {
+    /* Inicio: cuadrado en la entrada */
+    0% {
+        left: 251px; top: 15px;
+        width: 60px; height: 60px;
+        border-radius: 0;
+        background-color: #1ec8e0;
+        clip-path: none;
+        transform: rotate(0deg);
+    }
+    5% {
+        left: 251px; top: 15px;
+        width: 60px; height: 60px;
+        border-radius: 0;
+    }
+
+    /* Se convierte en circulo y se hace mas pequeño para caber en los pasillos */
+    10% {
+        left: 261px; top: 25px;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+    }
+
+    /* Recorrido dentro del laberinto */
+    13% { left: 261px; top: 109px; }   /* entra */
+    15% { left: 339px; top: 109px; }
+    17% { left: 416px; top: 109px; }
+    19% { left: 416px; top: 186px; }
+    21% { left: 339px; top: 186px; }
+    23% { left: 339px; top: 264px; }
+    25% { left: 339px; top: 341px; }
+    27% { left: 416px; top: 341px; }
+    29% { left: 493px; top: 341px; }
+    31% { left: 493px; top: 419px; }
+    33% { left: 493px; top: 495px; }
+    35% { left: 416px; top: 495px; }
+    37% { left: 339px; top: 495px; }
+    39% { left: 339px; top: 419px; }
+    41% { left: 261px; top: 419px; }
+    43% { left: 261px; top: 495px; }
+    45% { left: 184px; top: 495px; }
+    47% { left: 184px; top: 419px; }
+    49% { left: 184px; top: 341px; }
+    51% { left: 106px; top: 341px; }
+    53% { left: 106px; top: 419px; }
+
+    /* Sale del laberinto por la izquierda */
+    56% {
+        left: 25px; top: 419px;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background-color: #1ec8e0;
+        clip-path: none;
+        transform: rotate(0deg);
+    }
+
+    /* Se transforma en estrella y empieza a girar y cambiar de color */
+    57% {
+        left: 20px; top: 414px;
+        width: 50px; height: 50px;
+        border-radius: 0;
+        background-color: #ffd600;
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    /* Recorrido por la orilla del contenedor */
+    62% {
+        left: 20px; top: 575px;
+        background-color: #ff5722;
+    }
+    68% {
+        background-color: #e91e63;
+    }
+    75% {
+        left: 567px; top: 575px;
+        background-color: #9c27b0;
+    }
+    82% {
+        background-color: #3f51b5;
+    }
+    88% {
+        left: 567px; top: 20px;
+        background-color: #4caf50;
+    }
+    95% {
+        left: 256px; top: 20px;
+        width: 50px; height: 50px;
+        background-color: #ffeb3b;
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    /* Regresa al punto exacto de inicio y vuelve a ser un cuadrado */
+    100% {
+        left: 251px; top: 15px;
+        width: 60px; height: 60px;
+        border-radius: 0;
+        background-color: #1ec8e0;
+        clip-path: polygon(50% 0%, 100% 0%, 100% 50%, 100% 100%, 75% 100%, 50% 100%, 25% 100%, 0% 100%, 0% 50%, 0% 0%);
+        transform: rotate(1440deg);
+    }
+}
